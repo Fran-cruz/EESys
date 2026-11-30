@@ -1,3 +1,1 @@
-*
-!data-transfer
-!.gitignore
+# Shared store uploads are intentionally versioned during local development.

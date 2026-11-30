@@ -33,10 +33,11 @@ package-lock.json
 /public/hot
 /public/storage
 /public/vendor
-/lang/vendor
 skills-lock.json
 /storage/*.key
-/storage/app/
+/storage/app/*
+!/storage/app/public/
+!/storage/app/public/**
 /storage/framework/
 /storage/logs/
 /storage/dcc-data/
