@@ -1,1 +1,1 @@
-UPDATE `ees_channels` SET `theme` = 'electricos' WHERE `id` = 1;
+REPLACE INTO `ees_channels` (`id`, `code`, `timezone`, `theme`, `hostname`, `logo`, `favicon`, `home_seo`, `is_maintenance_on`, `allowed_ips`, `root_category_id`, `default_locale_id`, `base_currency_id`, `created_at`, `updated_at`) VALUES (1, 'default', NULL, 'electricos', 'http://localhost', NULL, NULL, NULL, 0, '', 1, 1, 2, '2026-11-30 12:29:07', '2026-11-30 19:33:51');
