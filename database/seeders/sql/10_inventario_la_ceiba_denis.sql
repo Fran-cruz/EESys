@@ -1,0 +1,18 @@
+REPLACE INTO `ees_inventory_sources` (`id`, `code`, `name`, `description`, `contact_name`, `contact_email`, `contact_number`, `contact_fax`, `country`, `state`, `city`, `street`, `postcode`, `priority`, `latitude`, `longitude`, `status`, `created_at`, `updated_at`) VALUES (2, 'la_ceiba_store', 'Tienda La Ceiba', 'Fuente principal de inventario para la tienda local de Inversiones Equipos Electricos.', 'Encargado de tienda', 'inventario@example.com', '24400000', '', 'HN', 'Atlántida', 'La Ceiba', 'Avenida San Isidro, local de referencia', '31101', 1, 0.00000, 0.00000, 1, '2026-11-30 19:57:39', '2026-11-30 19:57:39');
+REPLACE INTO `ees_channel_inventory_sources` (`channel_id`, `inventory_source_id`) VALUES (1, 2);
+REPLACE INTO `ees_product_inventories` (`id`, `qty`, `product_id`, `vendor_id`, `inventory_source_id`) VALUES (5, 50, 1, 0, 2);
+REPLACE INTO `ees_product_inventories` (`id`, `qty`, `product_id`, `vendor_id`, `inventory_source_id`) VALUES (6, 120, 2, 0, 2);
+REPLACE INTO `ees_product_inventories` (`id`, `qty`, `product_id`, `vendor_id`, `inventory_source_id`) VALUES (7, 35, 3, 0, 2);
+REPLACE INTO `ees_product_inventories` (`id`, `qty`, `product_id`, `vendor_id`, `inventory_source_id`) VALUES (8, 80, 4, 0, 2);
+REPLACE INTO `ees_product_inventories` (`id`, `qty`, `product_id`, `vendor_id`, `inventory_source_id`) VALUES (9, 60, 5, 0, 2);
+REPLACE INTO `ees_product_inventories` (`id`, `qty`, `product_id`, `vendor_id`, `inventory_source_id`) VALUES (10, 45, 6, 0, 2);
+REPLACE INTO `ees_product_inventories` (`id`, `qty`, `product_id`, `vendor_id`, `inventory_source_id`) VALUES (11, 90, 7, 0, 2);
+REPLACE INTO `ees_product_inventories` (`id`, `qty`, `product_id`, `vendor_id`, `inventory_source_id`) VALUES (12, 70, 8, 0, 2);
+REPLACE INTO `ees_product_inventories` (`id`, `qty`, `product_id`, `vendor_id`, `inventory_source_id`) VALUES (13, 40, 9, 0, 2);
+REPLACE INTO `ees_product_inventories` (`id`, `qty`, `product_id`, `vendor_id`, `inventory_source_id`) VALUES (14, 18, 10, 0, 2);
+REPLACE INTO `ees_product_inventories` (`id`, `qty`, `product_id`, `vendor_id`, `inventory_source_id`) VALUES (15, 30, 11, 0, 2);
+REPLACE INTO `ees_product_inventories` (`id`, `qty`, `product_id`, `vendor_id`, `inventory_source_id`) VALUES (16, 0, 12, 0, 2);
+REPLACE INTO `ees_product_attribute_values` (`id`, `locale`, `channel`, `text_value`, `boolean_value`, `integer_value`, `float_value`, `datetime_value`, `date_value`, `json_value`, `product_id`, `attribute_id`, `unique_id`) VALUES (125, NULL, NULL, '2', NULL, NULL, NULL, NULL, NULL, NULL, 1, 22, '1|22');
+REPLACE INTO `ees_product_attribute_values` (`id`, `locale`, `channel`, `text_value`, `boolean_value`, `integer_value`, `float_value`, `datetime_value`, `date_value`, `json_value`, `product_id`, `attribute_id`, `unique_id`) VALUES (140, NULL, NULL, '0.2', NULL, NULL, NULL, NULL, NULL, NULL, 2, 22, '2|22');
+REPLACE INTO `ees_product_attribute_values` (`id`, `locale`, `channel`, `text_value`, `boolean_value`, `integer_value`, `float_value`, `datetime_value`, `date_value`, `json_value`, `product_id`, `attribute_id`, `unique_id`) VALUES (69, NULL, NULL, '0.3', NULL, NULL, NULL, NULL, NULL, NULL, 3, 22, '3|22');
+REPLACE INTO `ees_product_attribute_values` (`id`, `locale`, `channel`, `text_value`, `boolean_value`, `integer_value`, `float_value`, `datetime_value`, `date_value`, `json_value`, `product_id`, `attribute_id`, `unique_id`) VALUES (98, NULL, NULL, '0.2', NULL, NULL, NULL, NULL, NULL, NULL, 4, 22, '4|22');
