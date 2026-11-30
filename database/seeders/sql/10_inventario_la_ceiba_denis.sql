@@ -4,14 +4,6 @@ REPLACE INTO `ees_product_inventories` (`id`, `qty`, `product_id`, `vendor_id`, 
 REPLACE INTO `ees_product_inventories` (`id`, `qty`, `product_id`, `vendor_id`, `inventory_source_id`) VALUES (6, 120, 2, 0, 2);
 REPLACE INTO `ees_product_inventories` (`id`, `qty`, `product_id`, `vendor_id`, `inventory_source_id`) VALUES (7, 35, 3, 0, 2);
 REPLACE INTO `ees_product_inventories` (`id`, `qty`, `product_id`, `vendor_id`, `inventory_source_id`) VALUES (8, 80, 4, 0, 2);
-REPLACE INTO `ees_product_inventories` (`id`, `qty`, `product_id`, `vendor_id`, `inventory_source_id`) VALUES (9, 60, 5, 0, 2);
-REPLACE INTO `ees_product_inventories` (`id`, `qty`, `product_id`, `vendor_id`, `inventory_source_id`) VALUES (10, 45, 6, 0, 2);
-REPLACE INTO `ees_product_inventories` (`id`, `qty`, `product_id`, `vendor_id`, `inventory_source_id`) VALUES (11, 90, 7, 0, 2);
-REPLACE INTO `ees_product_inventories` (`id`, `qty`, `product_id`, `vendor_id`, `inventory_source_id`) VALUES (12, 70, 8, 0, 2);
-REPLACE INTO `ees_product_inventories` (`id`, `qty`, `product_id`, `vendor_id`, `inventory_source_id`) VALUES (13, 40, 9, 0, 2);
-REPLACE INTO `ees_product_inventories` (`id`, `qty`, `product_id`, `vendor_id`, `inventory_source_id`) VALUES (14, 18, 10, 0, 2);
-REPLACE INTO `ees_product_inventories` (`id`, `qty`, `product_id`, `vendor_id`, `inventory_source_id`) VALUES (15, 30, 11, 0, 2);
-REPLACE INTO `ees_product_inventories` (`id`, `qty`, `product_id`, `vendor_id`, `inventory_source_id`) VALUES (16, 0, 12, 0, 2);
 REPLACE INTO `ees_product_attribute_values` (`id`, `locale`, `channel`, `text_value`, `boolean_value`, `integer_value`, `float_value`, `datetime_value`, `date_value`, `json_value`, `product_id`, `attribute_id`, `unique_id`) VALUES (125, NULL, NULL, '2', NULL, NULL, NULL, NULL, NULL, NULL, 1, 22, '1|22');
 REPLACE INTO `ees_product_attribute_values` (`id`, `locale`, `channel`, `text_value`, `boolean_value`, `integer_value`, `float_value`, `datetime_value`, `date_value`, `json_value`, `product_id`, `attribute_id`, `unique_id`) VALUES (140, NULL, NULL, '0.2', NULL, NULL, NULL, NULL, NULL, NULL, 2, 22, '2|22');
 REPLACE INTO `ees_product_attribute_values` (`id`, `locale`, `channel`, `text_value`, `boolean_value`, `integer_value`, `float_value`, `datetime_value`, `date_value`, `json_value`, `product_id`, `attribute_id`, `unique_id`) VALUES (69, NULL, NULL, '0.3', NULL, NULL, NULL, NULL, NULL, NULL, 3, 22, '3|22');
