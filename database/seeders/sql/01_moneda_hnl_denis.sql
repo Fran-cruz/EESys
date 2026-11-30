@@ -1,0 +1,4 @@
+REPLACE INTO `ees_currencies` (`id`, `code`, `name`, `symbol`, `decimal`, `group_separator`, `decimal_separator`, `currency_position`, `created_at`, `updated_at`) VALUES (2, 'HNL', 'Lempira hondureño', 'L', 2, ',', '.', 'left', '2026-11-30 19:18:52', '2026-11-30 19:18:52');
+REPLACE INTO `ees_channels` (`id`, `code`, `timezone`, `theme`, `hostname`, `logo`, `favicon`, `home_seo`, `is_maintenance_on`, `allowed_ips`, `root_category_id`, `default_locale_id`, `base_currency_id`, `created_at`, `updated_at`) VALUES (1, 'default', NULL, 'default', 'http://localhost', NULL, NULL, NULL, 0, '', 1, 1, 2, '2026-11-30 12:29:07', '2026-11-30 19:19:26');
+REPLACE INTO `ees_channel_currencies` (`channel_id`, `currency_id`) VALUES (1, 2);
+REPLACE INTO `ees_channel_locales` (`channel_id`, `locale_id`) VALUES (1, 1);
