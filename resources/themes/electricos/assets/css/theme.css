@@ -3,6 +3,15 @@
     --electricos-yellow: #f4b400;
 }
 
+.electricos-hero { display: flex; align-items: center; justify-content: space-between; gap: 2rem; max-width: 1280px; margin: 0 auto; padding: clamp(3rem, 8vw, 7rem) 1rem; background: linear-gradient(120deg, #e8f3fb, #fff8df); }
+.electricos-hero__content { max-width: 42rem; }
+.electricos-hero__eyebrow { margin: 0 0 .75rem; color: var(--electricos-blue); font-size: .85rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.electricos-hero h1 { margin: 0; color: #12324b; font-size: clamp(2rem, 5vw, 4rem); line-height: 1.05; }
+.electricos-hero p:not(.electricos-hero__eyebrow) { max-width: 36rem; margin: 1.25rem 0 1.75rem; color: #334e68; font-size: 1.1rem; line-height: 1.6; }
+.electricos-hero__button { display: inline-flex; align-items: center; justify-content: center; border-radius: .5rem; background: var(--electricos-blue); color: #fff; padding: .8rem 1.25rem; font-weight: 700; text-decoration: none; }
+.electricos-hero__button:hover { background: #0b385f; }
+.electricos-hero__mark { display: grid; width: clamp(8rem, 20vw, 15rem); height: clamp(8rem, 20vw, 15rem); flex: 0 0 auto; place-items: center; border: .8rem solid var(--electricos-yellow); border-radius: 50%; color: var(--electricos-blue); font-size: clamp(4rem, 10vw, 7rem); background: #fff; box-shadow: 0 1rem 3rem rgb(15 76 129 / 18%); }
+
 .electricos-header { position: sticky; top: 0; z-index: 20; background: #fff; box-shadow: 0 2px 12px rgb(15 76 129 / 12%); }
 .electricos-header__bar { display: grid; grid-template-columns: auto minmax(180px, 1fr) minmax(240px, 2fr) auto; gap: 1rem; align-items: center; max-width: 1280px; margin: 0 auto; padding: 1rem; }
 .electricos-header__brand { color: var(--electricos-blue); font-weight: 800; }
@@ -20,6 +29,8 @@
 .electricos-footer a { color: #fff; }
 .electricos-footer__notes { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: 1rem; background: #0b385f; }
 @media (max-width: 767px) {
+    .electricos-hero { align-items: flex-start; flex-direction: column; }
+    .electricos-hero__mark { align-self: center; }
     .electricos-header__bar { grid-template-columns: auto 1fr auto; }
     .electricos-header__menu { display: inline-flex; border: 0; background: transparent; font-size: 1.4rem; }
     .electricos-header__search { grid-column: 1 / -1; grid-row: 2; }
