@@ -36,6 +36,9 @@ package-lock.json
 /lang/vendor
 skills-lock.json
 /storage/*.key
+/storage/app/
+/storage/framework/
+/storage/logs/
 /storage/dcc-data/
 /test-results
 /vendor
