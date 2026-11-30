@@ -1,0 +1,2 @@
+REPLACE INTO `ees_core_config` (`id`, `code`, `value`, `channel_code`, `locale_code`, `created_at`, `updated_at`) VALUES (23, 'customer.settings.create_new_account_options.default_group', 'general', NULL, NULL, '2026-11-30 19:38:17', '2026-11-30 19:38:17');
+REPLACE INTO `ees_core_config` (`id`, `code`, `value`, `channel_code`, `locale_code`, `created_at`, `updated_at`) VALUES (26, 'customer.settings.email.verification', '0', NULL, NULL, '2026-11-30 19:38:17', '2026-11-30 19:38:17');

@@ -2,10 +2,19 @@
 
 namespace Electricos\Store\Providers;
 
+use Electricos\Store\Http\Requests\RegistrationRequest;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
+use Webkul\Shop\Http\Requests\Customer\RegistrationRequest as BagistoRegistrationRequest;
+use Webkul\Theme\ViewRenderEventManager;
 
 class StoreServiceProvider extends ServiceProvider
 {
+    public function register(): void
+    {
+        $this->app->bind(BagistoRegistrationRequest::class, RegistrationRequest::class);
+    }
+
     public function boot(): void
     {
         $this->loadRoutesFrom(__DIR__.'/../Routes/web.php');
@@ -13,5 +22,9 @@ class StoreServiceProvider extends ServiceProvider
         $this->loadViewsFrom(__DIR__.'/../Resources/views', 'electricos');
         $this->loadTranslationsFrom(__DIR__.'/../Resources/lang', 'electricos');
         $this->loadMigrationsFrom(__DIR__.'/../Database/Migrations');
+
+        Event::listen('bagisto.shop.customers.signup_form.email.after', static function (ViewRenderEventManager $eventManager): void {
+            $eventManager->addTemplate('electricos::customers.phone-field');
+        });
     }
 }
