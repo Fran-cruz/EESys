@@ -3,11 +3,9 @@
 namespace Electricos\Store\Http\Controllers;
 
 use Electricos\Store\Http\Requests\MobileLoginRequest;
-use Electricos\Store\Http\Requests\MobileForgotPasswordRequest;
 use Electricos\Store\Http\Requests\MobileRegistrationRequest;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Str;
 use Webkul\Customer\Models\Customer;
 use Webkul\Customer\Repositories\CustomerGroupRepository;
@@ -46,19 +44,6 @@ class MobileAuthController
         }
 
         return $this->tokenResponse($customer);
-    }
-
-    public function forgotPassword(MobileForgotPasswordRequest $request): JsonResponse
-    {
-        $response = Password::broker('customers')->sendResetLink([
-            'email' => $request->string('email')->toString(),
-        ]);
-
-        if ($response === Password::RESET_LINK_SENT) {
-            return response()->json(['message' => 'El enlace de recuperación fue enviado.']);
-        }
-
-        return response()->json(['message' => 'No se pudo enviar el enlace de recuperación.'], 422);
     }
 
     public function me(): JsonResponse
