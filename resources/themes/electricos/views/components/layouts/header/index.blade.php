@@ -3,13 +3,8 @@
 @php
     $channel = core()->getCurrentChannel();
     $categories = $categoryRepository->getVisibleCategoryTree($channel->root_category_id ?: null);
+    $logoPath = core()->getConfigData('general.design.admin_logo.logo_image');
 @endphp
-
-@pushOnce('styles')
-    <style>
-        {!! file_get_contents(resource_path('themes/electricos/assets/css/theme.css')) !!}
-    </style>
-@endPushOnce
 
 <header class="electricos-header">
     <div class="electricos-header__bar">
@@ -18,8 +13,12 @@
             <span class="sr-only">Abrir menú</span>
         </button>
 
-        <a class="electricos-header__brand" href="{{ route('shop.home.index') }}">
-            Inversiones Equipos Electricos
+        <a class="electricos-header__brand" href="{{ route('shop.home.index') }}" aria-label="Inversiones Equipos Electricos">
+            @if ($logoPath)
+                <img class="electricos-header__logo" src="{{ '/storage/'.$logoPath }}" alt="Inversiones Equipos Electricos" />
+            @else
+                Inversiones Equipos Electricos
+            @endif
         </a>
 
         <form class="electricos-header__search" action="{{ route('shop.search.index') }}" method="GET">
