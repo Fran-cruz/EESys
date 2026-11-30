@@ -10,13 +10,26 @@ return [
     |
     */
 
-    'shop-default' => 'default',
+    'shop-default' => 'electricos',
 
     'shop' => [
         'default' => [
             'name' => 'Default',
             'assets_path' => 'public/themes/shop/default',
             'views_path' => 'resources/themes/default/views',
+
+            'vite' => [
+                'hot_file' => 'shop-default-vite.hot',
+                'build_directory' => 'themes/shop/default/build',
+                'package_assets_directory' => 'src/Resources/assets',
+            ],
+        ],
+
+        'electricos' => [
+            'name' => 'Electricos',
+            'assets_path' => 'public/themes/shop/electricos',
+            'views_path' => 'resources/themes/electricos/views',
+            'parent' => 'default',
 
             'vite' => [
                 'hot_file' => 'shop-default-vite.hot',
