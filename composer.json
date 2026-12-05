@@ -11,6 +11,7 @@
         "php": "^8.2",
         "ext-calendar": "*",
         "ext-curl": "*",
+        "ext-gd": "*",
         "ext-intl": "*",
         "ext-mbstring": "*",
         "ext-openssl": "*",
