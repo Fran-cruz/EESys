@@ -18,6 +18,7 @@
         "ext-pdo": "*",
         "ext-pdo_mysql": "*",
         "ext-tokenizer": "*",
+        "ext-zip": "*",
         "astrotomic/laravel-translatable": "^11.0.0",
         "bagisto/graphql-api": "^2.3",
         "bagisto/image-cache": "dev-master",
