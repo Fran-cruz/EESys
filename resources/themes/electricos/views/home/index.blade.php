@@ -38,12 +38,6 @@
                     <a class="electricos-hero__button electricos-hero__button--ghost" href="https://wa.me/{{ $whatsapp }}?text={{ rawurlencode(config('electricos.whatsapp_message')) }}" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
                 @endif
             </div>
-
-            <ul class="electricos-hero__perks">
-                <li>Entrega local</li>
-                <li>Pago contra entrega</li>
-                <li>Asesoría personalizada</li>
-            </ul>
         </div>
 
         @if ($heroLogo)

@@ -20,9 +20,6 @@
 .electricos-hero__button:hover { background: var(--electricos-blue-dark); border-color: var(--electricos-blue-dark); transform: translateY(-1px); }
 .electricos-hero__button--ghost { background: transparent; color: var(--electricos-blue); }
 .electricos-hero__button--ghost:hover { color: #fff; }
-.electricos-hero__perks { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
-.electricos-hero__perks li { border-radius: 999px; background: #fff; box-shadow: 0 1px 6px rgb(15 76 129 / 14%); padding: .35rem .85rem; color: var(--electricos-blue); font-size: .85rem; font-weight: 600; }
-.electricos-hero__perks li::before { content: "✓ "; color: var(--electricos-yellow); font-weight: 800; }
 .electricos-hero__logo { display: grid; flex: 0 0 auto; place-items: center; width: clamp(10rem, 24vw, 18rem); height: clamp(10rem, 24vw, 18rem); border: .7rem solid var(--electricos-yellow); border-radius: 50%; background: #fff; box-shadow: 0 1.2rem 3rem rgb(15 76 129 / 20%); }
 .electricos-hero__logo img { width: 72%; height: 72%; object-fit: contain; }
 
