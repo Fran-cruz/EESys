@@ -21,14 +21,36 @@
         {{ $channel->home_seo['meta_title'] ?? 'Inversiones Equipos Electricos' }}
     </x-slot>
 
+    @php
+        $heroLogo = core()->getConfigData('general.design.admin_logo.logo_image');
+        $whatsapp = preg_replace('/\D/', '', (string) config('electricos.whatsapp'));
+    @endphp
+
     <section class="electricos-hero" aria-labelledby="electricos-hero-title">
         <div class="electricos-hero__content">
-            <p class="electricos-hero__eyebrow">Soluciones para tus proyectos</p>
-            <h1 id="electricos-hero-title">Equipos eléctricos para trabajar con confianza</h1>
-            <p>Encuentra iluminación, cableado, protección y accesorios para tus instalaciones en La Ceiba y zonas cercanas.</p>
-            <a class="electricos-hero__button" href="{{ route('shop.search.index') }}">Ver productos</a>
+            <p class="electricos-hero__eyebrow">Inversiones Equipos Eléctricos · La Ceiba</p>
+            <h1 id="electricos-hero-title">Todo en electricidad para tu hogar, comercio y obra</h1>
+            <p>Cables, iluminación, protección, tomacorrientes y herramientas, con atención cercana y entrega en La Ceiba y zonas cercanas.</p>
+
+            <div class="electricos-hero__actions">
+                <a class="electricos-hero__button" href="{{ route('shop.search.index') }}">Ver productos</a>
+                @if ($whatsapp)
+                    <a class="electricos-hero__button electricos-hero__button--ghost" href="https://wa.me/{{ $whatsapp }}?text={{ rawurlencode(config('electricos.whatsapp_message')) }}" target="_blank" rel="noopener">Cotizar por WhatsApp</a>
+                @endif
+            </div>
+
+            <ul class="electricos-hero__perks">
+                <li>Entrega local</li>
+                <li>Pago contra entrega</li>
+                <li>Asesoría personalizada</li>
+            </ul>
         </div>
-        <div class="electricos-hero__mark" aria-hidden="true">⚡</div>
+
+        @if ($heroLogo)
+            <div class="electricos-hero__logo">
+                <img src="{{ '/storage/'.$heroLogo }}" alt="Inversiones Equipos Eléctricos" />
+            </div>
+        @endif
     </section>
 
     @foreach ($customizations as $customization)
