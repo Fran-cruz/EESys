@@ -43,4 +43,10 @@ input AddressInput {
     postcode: String!
     phone: String!
     defaultAddress: Boolean @rename(attribute: "default_address")
+    additional: AddressAdditionalInput
+}
+
+input AddressAdditionalInput {
+    latitude: Float
+    longitude: Float
 }

@@ -77,8 +77,14 @@ type Address {
     vatId: String @rename(attribute: "vat_id")
     defaultAddress: Boolean @rename(attribute: "default_address")
     useForShipping: Boolean @rename(attribute: "use_for_shipping")
+    additional: AddressAdditional
     createdAt: DateTime @rename(attribute: "created_at")
     updatedAt: DateTime @rename(attribute: "updated_at")
+}
+
+type AddressAdditional {
+    latitude: Float
+    longitude: Float
 }
 
 type FormattedPrice {

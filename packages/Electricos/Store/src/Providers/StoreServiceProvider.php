@@ -23,6 +23,10 @@ class StoreServiceProvider extends ServiceProvider
         $this->loadTranslationsFrom(__DIR__.'/../Resources/lang', 'electricos');
         $this->loadMigrationsFrom(__DIR__.'/../Database/Migrations');
 
+        Event::listen('bagisto.admin.sales.order.shipping_address.after', static function (ViewRenderEventManager $eventManager): void {
+            $eventManager->addTemplate('electricos::admin.address-map');
+        });
+
         Event::listen('bagisto.shop.customers.signup_form.email.after', static function (ViewRenderEventManager $eventManager): void {
             $eventManager->addTemplate('electricos::customers.phone-field');
         });

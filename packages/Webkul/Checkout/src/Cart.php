@@ -450,6 +450,7 @@ class Cart
                 'city',
                 'postcode',
                 'phone',
+                'additional',
             ])
             ->merge([
                 'address_type' => CartAddress::ADDRESS_TYPE_BILLING,
@@ -460,6 +461,8 @@ class Cart
                 'use_for_shipping' => (bool) ($params['use_for_shipping'] ?? false),
             ])
             ->toArray();
+
+        $params['additional'] = $this->resolveAddressAdditional($params);
 
         if ($this->cart->billing_address) {
             $address = $this->cartAddressRepository->update($params, $this->cart->billing_address->id);
@@ -500,6 +503,7 @@ class Cart
             'city',
             'postcode',
             'phone',
+            'additional',
         ];
 
         if ($this->cart->billing_address->use_for_shipping) {
@@ -526,6 +530,8 @@ class Cart
                     'address' => implode(PHP_EOL, $params['address']),
                 ])
                 ->toArray();
+
+            $params['additional'] = $this->resolveAddressAdditional($params);
         }
 
         if ($this->cart->shipping_address) {
@@ -1200,5 +1206,31 @@ class Cart
         $shippingRate->save();
 
         Event::dispatch('checkout.cart.calculate.shipping.tax.after', $this->cart);
+    }
+
+    /**
+     * Devuelve las coordenadas (additional) enviadas con la dirección o, si no vienen,
+     * las de la dirección guardada del cliente que coincide con esta.
+     */
+    protected function resolveAddressAdditional(array $params): ?array
+    {
+        if (! empty($params['additional']) && is_array($params['additional'])) {
+            return $params['additional'];
+        }
+
+        if (empty($params['customer_id']) || empty($params['postcode']) || empty($params['phone'])) {
+            return null;
+        }
+
+        $street = trim((string) ($params['address'] ?? ''));
+
+        $saved = \Webkul\Customer\Models\CustomerAddress::query()
+            ->where('customer_id', $params['customer_id'])
+            ->where('postcode', $params['postcode'])
+            ->where('phone', $params['phone'])
+            ->get()
+            ->first(fn ($item) => trim((string) $item->address) === $street && ! empty($item->additional));
+
+        return $saved?->additional;
     }
 }
