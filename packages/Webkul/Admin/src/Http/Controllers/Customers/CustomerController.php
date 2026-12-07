@@ -83,7 +83,7 @@ class CustomerController extends Controller
             'last_name' => 'string|required',
             'gender' => 'required',
             'channel_id' => 'required|integer',
-            'email' => 'required|unique:customers,email,NULL,id,channel_id,'.request('channel_id'),
+            'email' => 'required|unique:customers,email',
             'date_of_birth' => 'date|before:today',
             'phone' => ['unique:customers,phone', new PhoneNumber],
         ]);
