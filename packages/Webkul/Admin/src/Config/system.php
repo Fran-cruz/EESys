@@ -2131,6 +2131,44 @@ return [
             ],
         ],
     ], [
+        'key' => 'sales.payment_methods.cardoffline',
+        'name' => 'Tarjeta (cobro aparte)',
+        'info' => 'El pedido se registra sin cobro en línea; el cobro con tarjeta se hace aparte (POS o enlace de pago).',
+        'sort' => 2,
+        'fields' => [
+            [
+                'name' => 'title',
+                'title' => 'admin::app.configuration.index.sales.payment-methods.title',
+                'type' => 'text',
+                'depends' => 'active:1',
+                'validation' => 'required_if:active,1',
+                'channel_based' => true,
+                'locale_based' => true,
+            ], [
+                'name' => 'description',
+                'title' => 'admin::app.configuration.index.sales.payment-methods.description',
+                'type' => 'textarea',
+                'channel_based' => true,
+                'locale_based' => true,
+            ], [
+                'name' => 'active',
+                'title' => 'admin::app.configuration.index.sales.payment-methods.status',
+                'type' => 'boolean',
+                'channel_based' => true,
+                'locale_based' => false,
+            ], [
+                'name' => 'sort',
+                'title' => 'admin::app.configuration.index.sales.payment-methods.sort-order',
+                'type' => 'select',
+                'options' => [
+                    ['title' => '1', 'value' => 1],
+                    ['title' => '2', 'value' => 2],
+                    ['title' => '3', 'value' => 3],
+                    ['title' => '4', 'value' => 4],
+                ],
+            ],
+        ],
+    ], [
         'key' => 'sales.payment_methods.paypal_standard',
         'name' => 'admin::app.configuration.index.sales.payment-methods.paypal-standard',
         'info' => 'admin::app.configuration.index.sales.payment-methods.paypal-standard-info',

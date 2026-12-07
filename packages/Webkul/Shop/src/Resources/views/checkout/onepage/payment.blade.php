@@ -3,6 +3,7 @@
 <v-payment-methods
     :methods="paymentMethods"
     @payment-method-selected="setSelectedPaymentMethod"
+    @proof-changed="transferProofSaved = $event"
     @processing="stepForward"
     @processed="stepProcessed"
 >
@@ -104,6 +105,54 @@
                                 {{-- \Webkul\Payment\Payment::getAdditionalDetails($payment['method'] --}}
                             </div>
                         </div>
+
+                        <!-- Tarjeta: cobro aparte -->
+                        <div v-if="selected == 'cardoffline'" class="mt-6 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
+                            <p class="font-semibold">El cobro con tarjeta se hace aparte</p>
+                            <p class="mt-1">Tu pedido se registra sin cobrarte en línea. Nos comunicaremos contigo (WhatsApp o llamada) para cobrar con tarjeta o enviarte un enlace de pago antes de despachar.</p>
+                        </div>
+
+                        <!-- Transferencia: comprobante -->
+                        <div v-if="selected == 'moneytransfer'" class="mt-6 rounded-xl border border-zinc-200 p-4 text-sm">
+                            @php($bankInfo = core()->getConfigData('sales.payment_methods.moneytransfer.mailing_address'))
+                            @if ($bankInfo)
+                                <p class="font-semibold">Datos para transferir</p>
+                                <p class="mb-3 mt-1 whitespace-pre-line">{{ $bankInfo }}</p>
+                            @endif
+
+                            <p class="font-semibold">Adjunta la imagen de tu transferencia</p>
+
+                            <input
+                                type="file"
+                                accept="image/jpeg,image/png,image/webp"
+                                class="mt-2 block w-full text-sm"
+                                @change="pickProof"
+                            >
+
+                            <template v-if="preview">
+                                <img :src="preview" alt="Comprobante" class="mt-3 max-h-72 rounded-lg border border-zinc-200 object-contain">
+
+                                <label class="mt-3 flex cursor-pointer items-start gap-2">
+                                    <input type="checkbox" v-model="confirmed" class="mt-1">
+                                    <span>Estoy seguro de que esta es la imagen correcta de mi transferencia.</span>
+                                </label>
+
+                                <button
+                                    type="button"
+                                    class="mt-3 rounded-lg bg-navyBlue px-5 py-2 font-semibold text-white disabled:opacity-50"
+                                    :disabled="! confirmed || uploading"
+                                    @click="saveProof"
+                                >
+                                    @{{ uploading ? 'Guardando...' : 'Guardar comprobante' }}
+                                </button>
+                            </template>
+
+                            <p v-if="proofError" class="mt-2 text-red-600">@{{ proofError }}</p>
+
+                            <p v-if="saved" class="mt-3 font-semibold text-green-700">
+                                ✓ Comprobante guardado. Ya puedes realizar tu pedido.
+                            </p>
+                        </div>
                     </x-slot>
                 </x-shop::accordion>
 
@@ -124,10 +173,101 @@
                 },
             },
 
-            emits: ['payment-method-selected', 'processing', 'processed'],
+            emits: ['payment-method-selected', 'processing', 'processed', 'proof-changed'],
+
+            data() {
+                return {
+                    selected: null,
+                    file: null,
+                    preview: null,
+                    confirmed: false,
+                    uploading: false,
+                    saved: false,
+                    proofError: null,
+                };
+            },
 
             methods: {
+                pickProof(event) {
+                    const file = event.target.files[0];
+
+                    this.proofError = null;
+                    this.confirmed = false;
+                    this.setSaved(false);
+
+                    if (! file) {
+                        this.file = null;
+                        this.preview = null;
+
+                        return;
+                    }
+
+                    if (! ['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+                        this.proofError = 'Elige una imagen JPG, PNG o WEBP.';
+                        event.target.value = '';
+
+                        return;
+                    }
+
+                    if (file.size > 5 * 1024 * 1024) {
+                        this.proofError = 'La imagen no puede pesar más de 5 MB.';
+                        event.target.value = '';
+
+                        return;
+                    }
+
+                    this.file = file;
+                    this.preview = URL.createObjectURL(file);
+                },
+
+                saveProof() {
+                    if (! this.file || ! this.confirmed) {
+                        return;
+                    }
+
+                    const form = new FormData();
+
+                    form.append('proof', this.file);
+                    form.append('confirm', '1');
+
+                    this.uploading = true;
+                    this.proofError = null;
+
+                    this.$axios.post("{{ route('shop.checkout.transfer_proof.store') }}", form)
+                        .then(() => this.setSaved(true))
+                        .catch(error => {
+                            const errors = error.response?.data?.errors;
+
+                            this.proofError = errors
+                                ? Object.values(errors)[0][0]
+                                : (error.response?.data?.message || 'No se pudo guardar la imagen. Intenta de nuevo.');
+                        })
+                        .finally(() => this.uploading = false);
+                },
+
+                setSaved(value) {
+                    this.saved = value;
+
+                    this.$emit('proof-changed', value);
+                },
+
                 store(selectedMethod) {
+                    this.selected = selectedMethod.method;
+
+                    if (selectedMethod.method == 'moneytransfer') {
+                        this.setSaved(false);
+
+                        this.$axios.get("{{ route('shop.checkout.transfer_proof.show') }}")
+                            .then(response => {
+                                if (response.data.saved) {
+                                    this.preview = response.data.url;
+                                    this.confirmed = true;
+                                    this.setSaved(true);
+                                }
+                            })
+                            .catch(() => {});
+                    }
+
                     this.$emit('payment-method-selected', selectedMethod.method);
 
                     this.$emit('processing', 'review');

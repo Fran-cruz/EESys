@@ -175,8 +175,20 @@ class OnepageController extends APIController
 
         $data = (new OrderResource($cart))->jsonSerialize();
 
+        $proof = $cart->payment->method === 'moneytransfer'
+            ? \Electricos\Store\Http\Controllers\TransferProofController::current()
+            : null;
+
         try {
             $order = $this->orderRepository->create($data);
+
+            if ($proof && $order->payment) {
+                $order->payment->update([
+                    'additional' => array_merge($order->payment->additional ?? [], ['transfer_proof' => $proof['path']]),
+                ]);
+
+                session()->forget(\Electricos\Store\Http\Controllers\TransferProofController::SESSION_KEY);
+            }
         } catch (CouponUsageLimitExceededException $e) {
             cart()->removeCouponCode();
 
@@ -248,6 +260,13 @@ class OnepageController extends APIController
 
         if ($cart->payment->method === 'paypal_smart_button') {
             throw new \Exception(trans('shop::app.checkout.cart.specify-payment-method'));
+        }
+
+        if (
+            $cart->payment->method === 'moneytransfer'
+            && ! \Electricos\Store\Http\Controllers\TransferProofController::current()
+        ) {
+            throw new \Exception('Adjunta y guarda la imagen de tu transferencia para poder comprar.');
         }
     }
 }

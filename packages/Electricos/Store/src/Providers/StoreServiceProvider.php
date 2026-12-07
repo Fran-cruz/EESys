@@ -3,6 +3,7 @@
 namespace Electricos\Store\Providers;
 
 use Electricos\Store\Http\Requests\RegistrationRequest;
+use Electricos\Store\Payment\CardOffline;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\ServiceProvider;
 use Webkul\Shop\Http\Requests\Customer\RegistrationRequest as BagistoRegistrationRequest;
@@ -13,6 +14,15 @@ class StoreServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->bind(BagistoRegistrationRequest::class, RegistrationRequest::class);
+
+        config(['payment_methods.cardoffline' => [
+            'code' => 'cardoffline',
+            'title' => 'Tarjeta (cobro aparte)',
+            'description' => 'Tarjeta (cobro aparte)',
+            'class' => CardOffline::class,
+            'active' => true,
+            'sort' => 3,
+        ]]);
     }
 
     public function boot(): void
@@ -25,6 +35,10 @@ class StoreServiceProvider extends ServiceProvider
 
         Event::listen('bagisto.admin.sales.order.shipping_address.after', static function (ViewRenderEventManager $eventManager): void {
             $eventManager->addTemplate('electricos::admin.address-map');
+        });
+
+        Event::listen('bagisto.admin.sales.order.payment-method.after', static function (ViewRenderEventManager $eventManager): void {
+            $eventManager->addTemplate('electricos::admin.transfer-proof');
         });
 
         foreach (['bagisto.shop.customers.account.addresses.create_form_controls.after', 'bagisto.shop.customers.account.address.edit_form_controls.after'] as $event) {

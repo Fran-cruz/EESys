@@ -21,6 +21,15 @@ class MoneyTransfer extends Payment
     public function getRedirectUrl() {}
 
     /**
+     * La transferencia exige adjuntar el comprobante (solo la web lo permite).
+     * La app móvil (GraphQL) no la ofrece hasta tener subida de imagen.
+     */
+    public function isAvailable()
+    {
+        return $this->getConfigData('active') && ! request()->is('graphql*', 'api/graphql*');
+    }
+
+    /**
      * Returns payment method additional information.
      *
      * @return array
