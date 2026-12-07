@@ -29,6 +29,28 @@ class AddressController extends Controller
     }
 
     /**
+     * Ubicación de entrega opcional (latitud/longitud) enviada desde el mapa.
+     */
+    protected function deliveryPoint(): ?array
+    {
+        $lat = request()->input('latitude');
+        $lng = request()->input('longitude');
+
+        if (! is_numeric($lat) || ! is_numeric($lng)) {
+            return null;
+        }
+
+        $lat = (float) $lat;
+        $lng = (float) $lng;
+
+        if ($lat < -90 || $lat > 90 || $lng < -180 || $lng > 180) {
+            return null;
+        }
+
+        return ['latitude' => $lat, 'longitude' => $lng];
+    }
+
+    /**
      * Show the address create form.
      *
      * @return \Illuminate\View\View
@@ -65,6 +87,7 @@ class AddressController extends Controller
         ]), [
             'customer_id' => $customer->id,
             'address' => implode(PHP_EOL, array_filter($request->input('address'))),
+            'additional' => $this->deliveryPoint(),
         ]);
 
         if (! empty($data['default_address'])) {
@@ -133,6 +156,7 @@ class AddressController extends Controller
         ]), [
             'customer_id' => $customer->id,
             'address' => implode(PHP_EOL, array_filter($request->input('address'))),
+            'additional' => $this->deliveryPoint(),
         ]);
 
         $customerAddress = $this->customerAddressRepository->update($data, $id);

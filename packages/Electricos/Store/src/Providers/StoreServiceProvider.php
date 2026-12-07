@@ -27,6 +27,18 @@ class StoreServiceProvider extends ServiceProvider
             $eventManager->addTemplate('electricos::admin.address-map');
         });
 
+        foreach (['bagisto.shop.customers.account.addresses.create_form_controls.after', 'bagisto.shop.customers.account.address.edit_form_controls.after'] as $event) {
+            Event::listen($event, static function (ViewRenderEventManager $eventManager): void {
+                $eventManager->addTemplate('electricos::customers.address-map-field');
+            });
+        }
+
+        Event::listen('bagisto.shop.layout.body.after', static function (ViewRenderEventManager $eventManager): void {
+            if (request()->routeIs('shop.customers.account.addresses.create', 'shop.customers.account.addresses.edit')) {
+                $eventManager->addTemplate('electricos::customers.address-map-script');
+            }
+        });
+
         Event::listen('bagisto.shop.customers.signup_form.email.after', static function (ViewRenderEventManager $eventManager): void {
             $eventManager->addTemplate('electricos::customers.phone-field');
         });
