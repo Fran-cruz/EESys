@@ -49,14 +49,38 @@
             box.querySelector('[data-map-clear]').addEventListener('click', clearPin);
 
             box.querySelector('[data-map-locate]').addEventListener('click', function () {
-                if (! navigator.geolocation) { hint.textContent = 'Tu navegador no permite obtener la ubicación.'; return; }
+                if (! navigator.geolocation) { hint.textContent = 'Tu navegador no permite obtener la ubicación. Usa el buscador o toca el mapa.'; return; }
                 hint.textContent = 'Buscando tu ubicación...';
                 navigator.geolocation.getCurrentPosition(function (pos) {
                     setPin(pos.coords.latitude, pos.coords.longitude, 17);
                     hint.textContent = 'Ubicación establecida. Puedes arrastrar el punto para ajustarla.';
-                }, function () {
-                    hint.textContent = 'No se pudo obtener tu ubicación. Revisa el permiso o toca el mapa.';
-                }, { enableHighAccuracy: true, timeout: 15000 });
+                }, function (err) {
+                    var msgs = {
+                        1: 'Permiso denegado. Permite la ubicación para este sitio (candado de la barra de direcciones) o usa el buscador.',
+                        2: 'Este equipo no pudo determinar su posición (común en computadoras sin GPS o con la ubicación de Windows apagada). Usa el buscador o toca el mapa.',
+                        3: 'Se agotó el tiempo buscando tu ubicación. Intenta de nuevo o usa el buscador.'
+                    };
+                    hint.textContent = msgs[err.code] || 'No se pudo obtener tu ubicación. Usa el buscador o toca el mapa.';
+                }, { enableHighAccuracy: false, timeout: 20000, maximumAge: 60000 });
+            });
+
+            function search() {
+                var q = box.querySelector('[data-map-query]').value.trim();
+                if (! q) return;
+                hint.textContent = 'Buscando...';
+                fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=hn&accept-language=es&q=' + encodeURIComponent(q))
+                    .then(function (r) { return r.json(); })
+                    .then(function (list) {
+                        if (! list.length) { hint.textContent = 'No se encontró ese lugar. Prueba con otro nombre o toca el mapa.'; return; }
+                        setPin(parseFloat(list[0].lat), parseFloat(list[0].lon), 17);
+                        hint.textContent = 'Lugar encontrado. Arrastra el punto para ajustarlo.';
+                    })
+                    .catch(function () { hint.textContent = 'No se pudo buscar ahora. Toca el mapa para colocar el punto.'; });
+            }
+
+            box.querySelector('[data-map-search]').addEventListener('click', search);
+            box.querySelector('[data-map-query]').addEventListener('keydown', function (e) {
+                if (e.key === 'Enter') { e.preventDefault(); search(); }
             });
 
             setTimeout(function () { map.invalidateSize(); }, 200);
