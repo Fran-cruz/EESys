@@ -28,6 +28,21 @@ class AddressController extends APIController
     }
 
     /**
+     * Ubicación de entrega opcional (latitud/longitud) enviada desde el mapa.
+     */
+    protected function deliveryPoint(): ?array
+    {
+        $lat = request()->input('latitude');
+        $lng = request()->input('longitude');
+
+        if (! is_numeric($lat) || ! is_numeric($lng) || abs((float) $lat) > 90 || abs((float) $lng) > 180) {
+            return null;
+        }
+
+        return ['latitude' => (float) $lat, 'longitude' => (float) $lng];
+    }
+
+    /**
      * Create a new address for customer.
      */
     public function store(AddressRequest $request): JsonResource
@@ -52,6 +67,7 @@ class AddressController extends APIController
         ]), [
             'customer_id' => $customer->id,
             'address' => implode(PHP_EOL, array_filter($request->input('address'))),
+            'additional' => $this->deliveryPoint(),
         ]);
 
         if (! empty($data['default_address'])) {
@@ -101,6 +117,7 @@ class AddressController extends APIController
         ]), [
             'customer_id' => $customer->id,
             'address' => implode(PHP_EOL, array_filter($request->input('address'))),
+            'additional' => $this->deliveryPoint(),
         ]), request('id'));
 
         Event::dispatch('customer.addresses.update.after', $customerAddress);

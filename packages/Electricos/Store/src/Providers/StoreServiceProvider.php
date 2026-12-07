@@ -33,9 +33,17 @@ class StoreServiceProvider extends ServiceProvider
             });
         }
 
+        Event::listen('bagisto.shop.checkout.onepage.address.form.phone.after', static function (ViewRenderEventManager $eventManager): void {
+            $eventManager->addTemplate('electricos::checkout.address-map-field');
+        });
+
         Event::listen('bagisto.shop.layout.body.after', static function (ViewRenderEventManager $eventManager): void {
             if (request()->routeIs('shop.customers.account.addresses.create', 'shop.customers.account.addresses.edit')) {
                 $eventManager->addTemplate('electricos::customers.address-map-script');
+            }
+
+            if (request()->routeIs('shop.checkout.onepage.index')) {
+                $eventManager->addTemplate('electricos::checkout.address-map-script');
             }
         });
 
