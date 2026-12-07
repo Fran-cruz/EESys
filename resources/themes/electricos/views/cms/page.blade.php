@@ -52,9 +52,17 @@
         @push('scripts')
             <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
             <script>
-                window.addEventListener('load', function () {
+                function initStoreMap() {
                     var el = document.getElementById('electricos-store-map');
                     if (! el || typeof L === 'undefined') return;
+
+                    // Vue recompila el DOM al montar y deja el contenedor sin el estado de Leaflet
+                    // (mapa en blanco): si ya está vivo no se toca, si no, se vuelve a crear limpio.
+                    if (el._leaflet_id) return;
+
+                    el.innerHTML = '';
+                    el.className = '';
+                    el.removeAttribute('tabindex');
 
                     var lat = parseFloat(el.dataset.lat), lng = parseFloat(el.dataset.lng);
                     var map = L.map(el).setView([lat, lng], 16);
@@ -64,6 +72,12 @@
                     }).addTo(map);
 
                     L.marker([lat, lng]).addTo(map).bindPopup(el.dataset.label).openPopup();
+                }
+
+                window.addEventListener('load', function () {
+                    initStoreMap();
+                    setTimeout(initStoreMap, 500);
+                    setTimeout(initStoreMap, 1500);
                 });
             </script>
         @endpush
