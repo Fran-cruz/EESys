@@ -27,8 +27,9 @@
 
         <section>
             <h2>Contacto</h2>
-            <p>La Ceiba, Atlántida</p>
-            <p>Horario y teléfono: próximamente</p>
+            <p>Calle 16, entre Ave San Isidro y Ave 14 de Julio, continuo a Sonoscan, La Ceiba, Atlántida</p>
+            <p>Tel. <a href="tel:+50496639121">+504 9663-9121</a></p>
+            <p>Lun - vie: 8:00 a. m. - 5:20 p. m.<br>Sáb: 8:00 a. m. - 3:00 p. m.</p>
             <p>Envíos locales y atención por WhatsApp.</p>
             @if ($waNumber)
                 <a class="electricos-footer__wa" href="{{ $waLink }}" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
