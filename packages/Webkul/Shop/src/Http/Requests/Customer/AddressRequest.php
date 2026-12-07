@@ -36,7 +36,11 @@ class AddressRequest extends FormRequest
             'city' => ['required', 'string'],
             'postcode' => core()->isPostCodeRequired() ? ['required', new PostCode] : [new PostCode],
             'phone' => ['required', new PhoneNumber],
-            'vat_id' => [(new VatIdRule)->setCountry($this->input('country'))],
+            'vat_id' => ['nullable', function (string $attribute, mixed $value, \Closure $fail): void {
+                if (filled($value) && ! preg_match('/^\d{4}-?\d{4}-?\d{6}$/', trim((string) $value))) {
+                    $fail('El RTN debe tener 14 dígitos (ejemplo: 0801-1999-123456).');
+                }
+            }],
             'email' => ['required'],
         ];
     }

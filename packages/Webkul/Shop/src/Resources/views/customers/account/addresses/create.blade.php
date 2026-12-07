@@ -251,23 +251,6 @@
 
                     {!! view_render_event('bagisto.shop.customers.account.addresses.create_form_controls.city.after') !!}
 
-                    <!-- Post Code -->
-                    <x-shop::form.control-group>
-                        <x-shop::form.control-group.label class="{{ core()->isPostCodeRequired() ? 'required' : '' }}">
-                            @lang('shop::app.customers.account.addresses.create.post-code')
-                        </x-shop::form.control-group.label>
-
-                        <x-shop::form.control-group.control
-                            type="text"
-                            name="postcode"
-                            rules="{{ core()->isPostCodeRequired() ? 'required' : '' }}|postcode"
-                            :value="old('postcode')"
-                            :label="trans('shop::app.customers.account.addresses.create.post-code')"
-                            :placeholder="trans('shop::app.customers.account.addresses.create.post-code')"
-                        />
-
-                        <x-shop::form.control-group.error control-name="postcode" />
-                    </x-shop::form.control-group>
 
                     {!! view_render_event('bagisto.shop.customers.account.addresses.create_form_controls.postcode.after') !!}
 

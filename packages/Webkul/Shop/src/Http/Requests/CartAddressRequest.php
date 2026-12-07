@@ -60,7 +60,11 @@ class CartAddressRequest extends FormRequest
 
         if ($addressType == 'billing') {
             $this->mergeWithRules([
-                "{$addressType}.vat_id" => [(new VatIdRule)->setCountry($this->input('billing.country'))],
+                "{$addressType}.vat_id" => ['nullable', function (string $attribute, mixed $value, \Closure $fail): void {
+                if (filled($value) && ! preg_match('/^\d{4}-?\d{4}-?\d{6}$/', trim((string) $value))) {
+                    $fail('El RTN debe tener 14 dígitos (ejemplo: 0801-1999-123456).');
+                }
+            }],
             ]);
         }
     }

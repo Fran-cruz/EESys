@@ -134,7 +134,7 @@ return [
                 'create' => [
                     'add-address' => 'Agregar Dirección',
                     'city' => 'Ciudad',
-                    'company-name' => 'Nombre de la Empresa',
+                    'company-name' => 'Nombre de la empresa (opcional)',
                     'country' => 'País',
                     'email' => 'Correo Electrónico',
                     'first-name' => 'Nombre',
@@ -147,12 +147,12 @@ return [
                     'state' => 'Departamento',
                     'street-address' => 'Dirección',
                     'title' => 'Dirección',
-                    'vat-id' => 'ID de IVA',
+                    'vat-id' => 'RTN (opcional)',
                 ],
 
                 'edit' => [
                     'city' => 'Ciudad',
-                    'company-name' => 'Nombre de la Empresa',
+                    'company-name' => 'Nombre de la empresa (opcional)',
                     'country' => 'País',
                     'edit' => 'Editar',
                     'email' => 'Correo Electrónico',
@@ -165,7 +165,7 @@ return [
                     'street-address' => 'Dirección',
                     'title' => 'Dirección',
                     'update-btn' => 'Actualizar',
-                    'vat-id' => 'ID de IVA',
+                    'vat-id' => 'RTN (opcional)',
                 ],
             ],
 
@@ -452,7 +452,7 @@ return [
                         'postcode' => 'Código postal',
                         'state' => 'Departamento',
                         'title' => 'Información de la dirección',
-                        'vat-id' => 'ID de IVA',
+                        'vat-id' => 'RTN (opcional)',
                     ],
 
                     'order-info' => [
@@ -1060,7 +1060,7 @@ return [
                 'check-billing-address' => 'Falta la dirección de facturación.',
                 'check-shipping-address' => 'Falta la dirección de envío.',
                 'city' => 'Ciudad',
-                'company-name' => 'Nombre de la empresa',
+                'company-name' => 'Nombre de la empresa (opcional)',
                 'confirm' => 'Confirmar',
                 'country' => 'País',
                 'email' => 'Correo electrónico',
@@ -1078,7 +1078,7 @@ return [
                 'street-address' => 'Dirección',
                 'telephone' => 'Teléfono',
                 'title' => 'Dirección',
-                'vat-id' => 'ID de IVA',
+                'vat-id' => 'RTN (opcional)',
             ],
 
             'index' => [
