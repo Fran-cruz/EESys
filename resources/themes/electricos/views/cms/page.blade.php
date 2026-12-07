@@ -22,7 +22,14 @@
 
     <article class="electricos-page">
         <div class="electricos-page__body">
-            {!! $page->html_content !!}
+            @php
+                // Todos los enlaces de WhatsApp del contenido usan el número de STORE_WHATSAPP.
+                $waNumber = preg_replace('/\D/', '', (string) config('electricos.whatsapp'));
+                $pageHtml = $waNumber
+                    ? preg_replace('#https://wa\.me/\d+#', 'https://wa.me/'.$waNumber, $page->html_content)
+                    : $page->html_content;
+            @endphp
+            {!! $pageHtml !!}
 
             @if (str_contains($page->url_key, 'ubicacion'))
                 <h2>Mapa</h2>
