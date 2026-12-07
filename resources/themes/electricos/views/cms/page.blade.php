@@ -23,6 +23,42 @@
     <article class="electricos-page">
         <div class="electricos-page__body">
             {!! $page->html_content !!}
+
+            @if (str_contains($page->url_key, 'ubicacion'))
+                <h2>Mapa</h2>
+                <div
+                    id="electricos-store-map"
+                    style="height: 360px; width: 100%; border-radius: .75rem; border: 1px solid #e2e8f0; z-index: 0;"
+                    data-lat="{{ config('electricos.store_lat') }}"
+                    data-lng="{{ config('electricos.store_lng') }}"
+                    data-label="{{ config('electricos.store_label') }}"
+                ></div>
+            @endif
         </div>
     </article>
+
+    @if (str_contains($page->url_key, 'ubicacion'))
+        @push('styles')
+            <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+        @endpush
+
+        @push('scripts')
+            <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+            <script>
+                window.addEventListener('load', function () {
+                    var el = document.getElementById('electricos-store-map');
+                    if (! el || typeof L === 'undefined') return;
+
+                    var lat = parseFloat(el.dataset.lat), lng = parseFloat(el.dataset.lng);
+                    var map = L.map(el).setView([lat, lng], 16);
+
+                    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                        maxZoom: 19, attribution: '&copy; OpenStreetMap'
+                    }).addTo(map);
+
+                    L.marker([lat, lng]).addTo(map).bindPopup(el.dataset.label).openPopup();
+                });
+            </script>
+        @endpush
+    @endif
 </x-shop::layouts>
