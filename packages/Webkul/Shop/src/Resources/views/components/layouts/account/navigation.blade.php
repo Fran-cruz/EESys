@@ -57,4 +57,23 @@
             @endif
         </div>
     @endforeach
+
+    <!-- Account Logout -->
+    <div>
+        <x-shop::form
+            method="DELETE"
+            action="{{ route('shop.customer.session.destroy') }}"
+            id="customerLogoutSidebar"
+        />
+
+        <a
+            class="flex items-center justify-between rounded-md border border-zinc-200 px-6 py-5 text-lg font-medium cursor-pointer hover:bg-zinc-100 max-sm:text-base"
+            href="{{ route('shop.customer.session.destroy') }}"
+            onclick="event.preventDefault(); document.getElementById('customerLogoutSidebar').submit();"
+        >
+            @lang('shop::app.components.layouts.header.desktop.bottom.logout')
+
+            <span class="icon-arrow-right text-2xl rtl:icon-arrow-left"></span>
+        </a>
+    </div>
 </div>
