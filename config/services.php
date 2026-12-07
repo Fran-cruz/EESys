@@ -78,4 +78,9 @@ return [
         'client_secret' => env('GITHUB_CLIENT_SECRET'),
         'redirect' => env('GITHUB_CALLBACK_URL'),
     ],
+
+    'bot' => [
+        'token' => env('BOT_API_TOKEN'),
+    ],
+
 ];
