@@ -17,15 +17,9 @@ return new class extends Migration
             return;
         }
 
-        DB::table('customers as c')
-            ->whereNull('c.channel_id')
-            ->whereNotExists(function ($query) use ($channelId) {
-                $query->select(DB::raw(1))
-                    ->from('customers as d')
-                    ->whereColumn('d.email', 'c.email')
-                    ->where('d.channel_id', $channelId);
-            })
-            ->update(['c.channel_id' => $channelId]);
+        DB::table('customers')
+            ->whereNull('channel_id')
+            ->update(['channel_id' => $channelId]);
     }
 
     public function down(): void
