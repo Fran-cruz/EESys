@@ -4,7 +4,7 @@
 
 @if ($proofPath)
     <p class="pt-4 font-semibold text-gray-800 dark:text-white">
-        <a href="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($proofPath) }}" target="_blank" rel="noopener" class="text-blue-600 underline">
+        <a href="{{ route('electricos.admin.transfer_proof', basename($proofPath)) }}" target="_blank" rel="noopener" class="text-blue-600 underline">
             Ver comprobante de transferencia
         </a>
     </p>

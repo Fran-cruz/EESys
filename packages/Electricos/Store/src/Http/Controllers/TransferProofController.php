@@ -19,7 +19,7 @@ class TransferProofController extends Controller
 
         return response()->json([
             'saved' => (bool) $proof,
-            'url' => $proof ? Storage::disk('public')->url($proof['path']) : null,
+            'url' => $proof ? route('shop.checkout.transfer_proof.image') : null,
         ]);
     }
 
@@ -50,7 +50,27 @@ class TransferProofController extends Controller
 
         session([self::SESSION_KEY => ['cart_id' => $cart->id, 'path' => $path]]);
 
-        return response()->json(['saved' => true, 'url' => Storage::disk('public')->url($path)]);
+        return response()->json(['saved' => true, 'url' => route('shop.checkout.transfer_proof.image').'?v='.time()]);
+    }
+
+    /** Imagen del comprobante del carrito actual (vista previa para el cliente). */
+    public function image()
+    {
+        $proof = self::current();
+
+        abort_if(! $proof || ! Storage::disk('public')->exists($proof['path']), 404);
+
+        return Storage::disk('public')->response($proof['path']);
+    }
+
+    /** Comprobante de un pedido, solo para el admin con sesión iniciada. */
+    public function adminShow(string $file)
+    {
+        $path = 'transfer-proofs/'.basename($file);
+
+        abort_if(! Storage::disk('public')->exists($path), 404);
+
+        return Storage::disk('public')->response($path);
     }
 
     /** Comprobante guardado para el carrito actual, o null. */
