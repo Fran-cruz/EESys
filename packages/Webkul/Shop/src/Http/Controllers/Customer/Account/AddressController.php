@@ -43,7 +43,7 @@ class AddressController extends Controller
         $lat = (float) $lat;
         $lng = (float) $lng;
 
-        if ($lat < -90 || $lat > 90 || $lng < -180 || $lng > 180) {
+        if ($lat < 12.98 || $lat > 16.52 || $lng < -89.36 || $lng > -83.15) {
             return null;
         }
 

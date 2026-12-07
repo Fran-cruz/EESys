@@ -19,9 +19,20 @@
                 maxZoom: 19, attribution: '&copy; OpenStreetMap'
             }).addTo(map);
 
+            map.setMaxBounds([[12.5, -89.8], [17.0, -82.7]]);
+            map.options.minZoom = 6;
+
+            function inHonduras(lat, lng) {
+                return lat >= 12.98 && lat <= 16.52 && lng >= -89.36 && lng <= -83.15;
+            }
+
             var marker = null;
 
             function setPin(lat, lng, zoom) {
+                if (! inHonduras(lat, lng)) {
+                    hint.textContent = 'Esa ubicación está fuera de Honduras. Elige un punto dentro del país.';
+                    return;
+                }
                 latInput.value = lat.toFixed(7);
                 lngInput.value = lng.toFixed(7);
                 if (marker) {

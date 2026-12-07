@@ -188,30 +188,7 @@
                     {!! view_render_event('bagisto.shop.customers.account.addresses.create_form_controls.street_address.after') !!}
 
                     <!-- Country List-->
-                    <x-shop::form.control-group>
-                        <x-shop::form.control-group.label class="{{ core()->isCountryRequired() ? 'required' : '' }}">
-                            @lang('shop::app.customers.account.addresses.create.country')
-                        </x-shop::form.control-group.label>
-            
-                        <x-shop::form.control-group.control
-                            type="select"
-                            name="country"
-                            rules="{{ core()->isCountryRequired() ? 'required' : '' }}"
-                            v-model="country"
-                            :aria-label="trans('shop::app.customers.account.addresses.create.country')"
-                            :label="trans('shop::app.customers.account.addresses.create.country')"
-                        >
-                            <option value="">
-                                @lang('shop::app.customers.account.addresses.create.select-country')
-                            </option>
-            
-                            @foreach (core()->countries() as $country)
-                                <option value="{{ $country->code }}">{{ $country->name }}</option>
-                            @endforeach
-                        </x-shop::form.control-group.control>
-            
-                        <x-shop::form.control-group.error control-name="country" />
-                    </x-shop::form.control-group>
+                    <input type="hidden" name="country" value="HN">
         
                     <!-- State Name -->
                     <x-shop::form.control-group>
@@ -357,7 +334,7 @@
     
                 data() {
                     return {
-                        country: "{{ old('country') }}",
+                        country: "HN",
 
                         state: "{{ old('state') }}",
 

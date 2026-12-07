@@ -35,7 +35,7 @@ class AddressController extends APIController
         $lat = request()->input('latitude');
         $lng = request()->input('longitude');
 
-        if (! is_numeric($lat) || ! is_numeric($lng) || abs((float) $lat) > 90 || abs((float) $lng) > 180) {
+        if (! is_numeric($lat) || ! is_numeric($lng) || (float) $lat < 12.98 || (float) $lat > 16.52 || (float) $lng < -89.36 || (float) $lng > -83.15) {
             return null;
         }
 
