@@ -30,9 +30,9 @@
                     <a href="{{ route('shop.home.index') }}">
                         @if ($logo = core()->getCurrentChannel()->logo_url)
                             <img
-                                src="{{ $logo }}"
+                                src="{{ url($logo) }}"
                                 alt="{{ config('app.name') }}"
-                                style="height: 40px; width: 110px;"
+                                style="height: 40px; width: auto;"
                             />
                         @else
                             <img
