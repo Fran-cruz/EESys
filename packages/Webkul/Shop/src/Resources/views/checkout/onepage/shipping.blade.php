@@ -67,7 +67,7 @@
 
                                         <div>
                                             <p class="mt-1.5 text-2xl font-semibold max-md:text-base">
-                                                @{{ rate.base_formatted_price }}
+                                                @{{ rate.method === 'flatrate_flatrate' && Number(rate.base_price) === 0 ? 'L ?.00' : rate.base_formatted_price }}
                                             </p>
                                             
                                             <p class="mt-2.5 text-xs font-medium max-md:mt-1 max-sm:mt-0 max-sm:font-normal max-sm:text-zinc-500">

@@ -32,7 +32,7 @@ return new class extends Migration
 
         // El precio de entrega se administra desde Configuración > Ventas.
         $this->setConfig('sales.carriers.flatrate.title', 'Envío a domicilio');
-        $this->setConfig('sales.carriers.flatrate.description', 'Costo según zona (L ?.00)');
+        $this->setConfig('sales.carriers.flatrate.description', 'Costo según zona');
         $this->setConfig('sales.carriers.free.title', 'Retiro en tienda');
         $this->setConfig('sales.carriers.free.description', 'L 0.00');
     }
