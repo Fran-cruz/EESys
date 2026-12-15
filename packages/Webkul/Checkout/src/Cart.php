@@ -1218,6 +1218,13 @@ class Cart
             return $params['additional'];
         }
 
+        // Keep the cart pin when the address is edited without touching the map.
+        $existing = ($this->cart->billing_address?->additional)
+            ?: ($this->cart->shipping_address?->additional);
+        if (! empty($existing) && is_array($existing)) {
+            return $existing;
+        }
+
         if (empty($params['customer_id']) || empty($params['postcode']) || empty($params['phone'])) {
             return null;
         }

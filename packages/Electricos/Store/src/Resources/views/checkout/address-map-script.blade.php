@@ -22,6 +22,11 @@
             }
 
             var marker = null;
+            var mapKey = 'checkout-map-' + (box.dataset.addressId || Array.prototype.indexOf.call(document.querySelectorAll('[data-checkout-map]'), box));
+
+            function storedPoint() {
+                try { return JSON.parse(sessionStorage.getItem(mapKey) || 'null'); } catch (e) { return null; }
+            }
 
             function setPin(lat, lng, zoom) {
                 if (! inHonduras(lat, lng)) {
@@ -30,6 +35,7 @@
                 }
                 box.dataset.lat = lat.toFixed(7);
                 box.dataset.lng = lng.toFixed(7);
+                try { sessionStorage.setItem(mapKey, JSON.stringify({ latitude: lat, longitude: lng })); } catch (e) {}
                 if (marker) {
                     marker.setLatLng([lat, lng]);
                 } else {
@@ -46,6 +52,9 @@
             // also makes a saved cart address visible after returning to checkout.
             var initialLat = parseFloat(box.dataset.lat);
             var initialLng = parseFloat(box.dataset.lng);
+            var savedPoint = storedPoint();
+            if (!Number.isFinite(initialLat) && savedPoint) initialLat = parseFloat(savedPoint.latitude);
+            if (!Number.isFinite(initialLng) && savedPoint) initialLng = parseFloat(savedPoint.longitude);
             if (Number.isFinite(initialLat) && Number.isFinite(initialLng)) {
                 setPin(initialLat, initialLng, 15);
             }
@@ -79,6 +88,7 @@
             box.querySelector('[data-map-clear]').addEventListener('click', function () {
                 delete box.dataset.lat;
                 delete box.dataset.lng;
+                try { sessionStorage.removeItem(mapKey); } catch (e) {}
                 if (marker) { map.removeLayer(marker); marker = null; }
             });
 
