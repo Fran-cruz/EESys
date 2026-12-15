@@ -1,4 +1,6 @@
-<div class="mb-4" data-checkout-map>
+<div class="mb-4" data-checkout-map
+    ::data-lat="address.additional && address.additional.latitude"
+    ::data-lng="address.additional && address.additional.longitude">
     <label class="mb-1.5 block text-sm font-medium text-zinc-500">Ubicación de entrega en el mapa (opcional)</label>
 
     <div style="display: flex; gap: 8px; margin-bottom: 8px;">

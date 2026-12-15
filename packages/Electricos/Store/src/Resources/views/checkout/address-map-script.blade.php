@@ -42,6 +42,14 @@
                 if (zoom) map.setView([lat, lng], zoom);
             }
 
+            // Recreate the marker when Vue/Livewire replaces the map node. This
+            // also makes a saved cart address visible after returning to checkout.
+            var initialLat = parseFloat(box.dataset.lat);
+            var initialLng = parseFloat(box.dataset.lng);
+            if (Number.isFinite(initialLat) && Number.isFinite(initialLng)) {
+                setPin(initialLat, initialLng, 15);
+            }
+
             map.on('click', function (e) { setPin(e.latlng.lat, e.latlng.lng); });
 
             box.querySelector('[data-map-clear]').addEventListener('click', function () {
@@ -102,6 +110,30 @@
         }
 
         // Añade la ubicación elegida a las peticiones de dirección (el formulario es Vue y no la conoce).
+        function addMapCoordinates(url, body) {
+            if (typeof body !== 'string' || ! body || String(url).indexOf('/checkout/onepage/addresses') === -1) {
+                return body;
+            }
+
+            var boxes = document.querySelectorAll('[data-checkout-map]');
+            if (! boxes.length) return body;
+
+            try {
+                var data = JSON.parse(body);
+                if (! data.billing) return body;
+
+                var p0 = pin(boxes[0]);
+                var p1 = pin(boxes[1] || boxes[0]);
+
+                if (p0 && ! data.billing.address_id) data.billing.additional = p0;
+                if (data.shipping && p1 && ! data.shipping.address_id) data.shipping.additional = p1;
+
+                return JSON.stringify(data);
+            } catch (e) {
+                return body;
+            }
+        }
+
         var open = XMLHttpRequest.prototype.open;
         var send = XMLHttpRequest.prototype.send;
 
@@ -112,18 +144,12 @@
         };
 
         XMLHttpRequest.prototype.send = function (body) {
-            try {
-                var boxes = document.querySelectorAll('[data-checkout-map]');
-                if (typeof body === 'string' && boxes.length && this.__m !== 'GET') {
-                    var data = JSON.parse(body);
-
-                    if (this.__u.indexOf('/checkout/onepage/addresses') !== -1 && data.billing) {
-                        var p0 = pin(boxes[0]);
-                        var p1 = pin(boxes[1] || boxes[0]);
-                        if (p0 && ! data.billing.address_id) data.billing.additional = p0;
-                        if (data.shipping && p1 && ! data.shipping.address_id) data.shipping.additional = p1;
-                        body = JSON.stringify(data);
-                    } else if (this.__u.indexOf('/account/addresses') !== -1) {
+            if (this.__m !== 'GET') {
+                body = addMapCoordinates(this.__u, body);
+                try {
+                    if (typeof body === 'string' && this.__u.indexOf('/account/addresses') !== -1) {
+                        var data = JSON.parse(body);
+                        var boxes = document.querySelectorAll('[data-checkout-map]');
                         var p = pin(boxes[0]);
                         if (p) {
                             data.latitude = p.latitude;
@@ -131,10 +157,22 @@
                             body = JSON.stringify(data);
                         }
                     }
-                }
-            } catch (e) { /* no bloquear el envío */ }
+                } catch (e) { /* no bloquear el envío */ }
+            }
 
             return send.call(this, body);
         };
+
+        // Axios can use fetch in some builds; cover that path as well.
+        if (window.fetch) {
+            var nativeFetch = window.fetch;
+            window.fetch = function (input, init) {
+                if (init && init.body) {
+                    var url = typeof input === 'string' ? input : input.url;
+                    init.body = addMapCoordinates(url, init.body);
+                }
+                return nativeFetch.call(this, input, init);
+            };
+        }
     })();
 </script>
