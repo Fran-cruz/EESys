@@ -38,6 +38,8 @@ type ShopTheme {
     name: String
     sortOrder: Int  @rename(attribute: "sort_order")
     status: Boolean
+    visibleWeb: Boolean @rename(attribute: "visible_web")
+    visibleMobile: Boolean @rename(attribute: "visible_mobile")
     channelId: ID @rename(attribute: "channel_id")
     createdAt: DateTime @rename(attribute: "created_at")
     updatedAt: DateTime @rename(attribute: "updated_at")

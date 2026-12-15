@@ -163,6 +163,18 @@
         
                                 <x-admin::form.control-group.error control-name="sort_order" />
                             </x-admin::form.control-group>
+
+                            <x-admin::form.control-group>
+                                <x-admin::form.control-group.label>Visible en web</x-admin::form.control-group.label>
+                                <input type="hidden" name="visible_web" value="0">
+                                <input type="checkbox" name="visible_web" value="1" {{ $theme->visible_web !== false ? 'checked' : '' }}>
+                            </x-admin::form.control-group>
+
+                            <x-admin::form.control-group>
+                                <x-admin::form.control-group.label>Visible en móvil</x-admin::form.control-group.label>
+                                <input type="hidden" name="visible_mobile" value="0">
+                                <input type="checkbox" name="visible_mobile" value="1" {{ $theme->visible_mobile !== false ? 'checked' : '' }}>
+                            </x-admin::form.control-group>
         
                             <!-- Channel -->
                             <x-admin::form.control-group>

@@ -90,6 +90,8 @@ class ThemeCustomization extends TranslatableModel implements ThemeCustomization
         'options',
         'sort_order',
         'status',
+        'visible_web',
+        'visible_mobile',
         'channel_id',
         'theme_code',
     ];

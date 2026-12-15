@@ -40,6 +40,8 @@ class HomeController extends Controller
             'theme_code' => core()->getCurrentChannel()->theme,
         ]);
 
+        $customizations = $customizations->where('visible_web', true);
+
         $categories = $this->categoryRepository->getVisibleCategoryTree(core()->getCurrentChannel()->root_category_id);
 
         $categories = CategoryTreeResource::collection($categories);

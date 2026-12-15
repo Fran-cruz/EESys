@@ -61,6 +61,9 @@ class ThemeController extends Controller
             'theme_code' => 'required',
         ]);
 
+        $validated['visible_web'] = true;
+        $validated['visible_mobile'] = true;
+
         Event::dispatch('theme_customization.create.before');
 
         $theme = $this->themeCustomizationRepository->create($validated);
@@ -115,6 +118,8 @@ class ThemeController extends Controller
         Event::dispatch('theme_customization.update.before', $id);
 
         $data['status'] = request()->input('status') == 'on';
+        $data['visible_web'] = request()->boolean('visible_web', true);
+        $data['visible_mobile'] = request()->boolean('visible_mobile', true);
 
         $theme = $this->themeCustomizationRepository->update($data, $id);
 

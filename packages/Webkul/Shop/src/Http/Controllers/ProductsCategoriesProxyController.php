@@ -50,6 +50,8 @@ class ProductsCategoriesProxyController extends Controller
                 'channel_id' => core()->getCurrentChannel()->id,
             ]);
 
+            $customizations = $customizations->where('visible_web', true);
+
             return view('shop::home.index', compact('customizations'));
         }
 
