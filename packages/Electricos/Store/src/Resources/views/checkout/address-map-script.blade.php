@@ -50,6 +50,30 @@
                 setPin(initialLat, initialLng, 15);
             }
 
+            // Vue puede actualizar la dirección después de que Leaflet ya fue
+            // inicializado al volver desde métodos de entrega. Rehidratar el
+            // marcador cuando cambien las coordenadas enlazadas.
+            var lastLat = box.dataset.lat;
+            var lastLng = box.dataset.lng;
+            new MutationObserver(function () {
+                var lat = box.dataset.lat;
+                var lng = box.dataset.lng;
+                if (lat === lastLat && lng === lastLng) return;
+                lastLat = lat;
+                lastLng = lng;
+
+                if (! lat || ! lng) {
+                    if (marker) { map.removeLayer(marker); marker = null; }
+                    return;
+                }
+
+                var parsedLat = parseFloat(lat);
+                var parsedLng = parseFloat(lng);
+                if (Number.isFinite(parsedLat) && Number.isFinite(parsedLng)) {
+                    setPin(parsedLat, parsedLng);
+                }
+            }).observe(box, { attributes: true, attributeFilter: ['data-lat', 'data-lng'] });
+
             map.on('click', function (e) { setPin(e.latlng.lat, e.latlng.lng); });
 
             box.querySelector('[data-map-clear]').addEventListener('click', function () {
